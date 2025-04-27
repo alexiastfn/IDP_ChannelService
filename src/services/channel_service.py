@@ -2,9 +2,19 @@ from models.channel_invitations import ChannelInvitation
 from models.channel_members import ChannelMember
 from models.channels import Channel
 from db import db
-
+import requests
 
 class ChannelService:
+    def check_user_exists(self, username):
+        try:
+            response = requests.post("http://userservice:5000/user_exists", json={"username": username})
+            if response.status_code == 200:
+                return response.json().get("exists", False)
+            return False
+        except requests.RequestException as e:
+            print(f"ERROR: Failed to check user existence: {e}")
+            return False
+
     def create_channel(self, channel_name, is_private=False):
         channel = Channel(channel_name=channel_name, is_private=is_private)
         try:

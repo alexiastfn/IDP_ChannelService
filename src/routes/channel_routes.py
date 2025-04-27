@@ -90,6 +90,10 @@ def add_member(channel_id):
     if not member_username:
         print("ERROR: Username is required")
         return jsonify({"msg": "Username is required"}), 400
+    
+    if not channel_service.check_user_exists(member_username):
+        print(f"ERROR: User {member_username} does not exist")
+        return jsonify({"msg": "User does not exist"}), 400
 
     print(f"INFO: Adding {member_username} as member (Admin: {is_admin})")
     member = channel_service.add_member_to_channel(channel_id, member_username, is_admin)
@@ -115,6 +119,10 @@ def send_invitation(channel_id):
     if not invited_username:
         print("ERROR: Username is required")
         return jsonify({"msg": "Username is required"}), 400
+    
+    if not channel_service.check_user_exists(invited_username):
+        print(f"ERROR: User {invited_username} does not exist")
+        return jsonify({"msg": "User does not exist"}), 400
 
     user_member = ChannelMember.query.filter_by(channel_id=channel_id, username=username).first()
 
