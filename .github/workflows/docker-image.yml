@@ -21,10 +21,10 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/idp_channel_service:latest .
-          docker tag ${{ secrets.DOCKER_USERNAME }}/idp_channel_service:latest ${{ secrets.DOCKER_USERNAME }}/idp_channel_service:${{ github.sha }}
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/idp_channelservice:latest .
+          docker tag ${{ secrets.DOCKER_USERNAME }}/idp_channelservice:latest ${{ secrets.DOCKER_USERNAME }}/idp_channelservice:${{ github.sha }}
 
       - name: Push Docker IDP_ChannelService
         run: |
-          docker push ${{ secrets.DOCKER_USERNAME }}/idp_channel_service:latest
-          docker push ${{ secrets.DOCKER_USERNAME }}/idp_channel_service:${{ github.sha }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/idp_channelservice:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/idp_channelservice:${{ github.sha }}
