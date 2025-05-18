@@ -6,6 +6,8 @@ from config import Configuration
 from db import db
 from routes.channel_routes import channels_bp
 
+
+
 app = Flask(__name__)
 app.config.from_object(Configuration)
 
